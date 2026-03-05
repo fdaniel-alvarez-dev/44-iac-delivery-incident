@@ -1,0 +1,24 @@
+[service]
+name = "payments-api"
+tier = 0
+owners = []
+
+[slo]
+availability_target = 0.95
+error_budget_policy = ""
+
+[oncall]
+rotation = ""
+handoff_notes_required = false
+
+[[alerts]]
+name = "high_5xx_rate"
+severity = "critical"
+has_runbook = false
+runbook = ""
+
+[incident_management]
+severity_policy = false
+postmortems_required = false
+status_updates_minutes = 0
+

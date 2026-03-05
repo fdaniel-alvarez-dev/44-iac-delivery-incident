@@ -1,0 +1,25 @@
+[project]
+name = "iac-delivery-incident-demo"
+
+[iac]
+tool = "terraform"
+required_version = "1.6.6"
+lockfile_present = true
+plan_review_required = true
+policy_as_code = true
+
+[environments.dev]
+region = "us-east-1"
+providers_hash = "sha256:2d9c0b0e4f..."
+module_versions = { network = "3.2.1", compute = "5.1.0" }
+
+[environments.staging]
+region = "us-east-1"
+providers_hash = "sha256:2d9c0b0e4f..."
+module_versions = { network = "3.2.1", compute = "5.1.0" }
+
+[environments.prod]
+region = "us-east-1"
+providers_hash = "sha256:2d9c0b0e4f..."
+module_versions = { network = "3.2.1", compute = "5.1.0" }
+

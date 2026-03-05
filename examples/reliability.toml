@@ -1,0 +1,30 @@
+[service]
+name = "payments-api"
+tier = 0
+owners = ["platform@sre.example"]
+
+[slo]
+availability_target = 0.999
+error_budget_policy = "freeze_releases_on_burn"
+
+[oncall]
+rotation = "primary-secondary"
+handoff_notes_required = true
+
+[[alerts]]
+name = "high_5xx_rate"
+severity = "critical"
+has_runbook = true
+runbook = "docs/runbooks/incident-response.md"
+
+[[alerts]]
+name = "latency_p99_regression"
+severity = "high"
+has_runbook = true
+runbook = "docs/runbooks/incident-response.md"
+
+[incident_management]
+severity_policy = true
+postmortems_required = true
+status_updates_minutes = 30
+

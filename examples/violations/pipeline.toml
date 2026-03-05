@@ -1,0 +1,18 @@
+[pipeline]
+name = "release-pipeline"
+
+[[stages]]
+name = "unit_tests"
+required = false
+timeout_minutes = 0
+retries = 0
+
+[[stages]]
+name = "deploy_prod"
+required = true
+timeout_minutes = 60
+retries = 2
+
+[release]
+rollback_strategy = ""
+

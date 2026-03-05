@@ -1,0 +1,49 @@
+[pipeline]
+name = "release-pipeline"
+
+[[stages]]
+name = "unit_tests"
+required = true
+timeout_minutes = 10
+retries = 1
+
+[[stages]]
+name = "integration_tests"
+required = true
+timeout_minutes = 25
+retries = 0
+
+[[stages]]
+name = "terraform_plan"
+required = true
+timeout_minutes = 15
+retries = 0
+
+[[stages]]
+name = "security_scan"
+required = true
+timeout_minutes = 10
+retries = 0
+
+[[stages]]
+name = "deploy_canary"
+required = true
+timeout_minutes = 20
+retries = 0
+
+[[stages]]
+name = "approval_prod"
+required = true
+timeout_minutes = 60
+retries = 0
+
+[[stages]]
+name = "deploy_prod"
+required = true
+timeout_minutes = 30
+retries = 0
+
+[release]
+rollback_strategy = "automated_on_slo_breach"
+change_freeze_window = "Sat 00:00-06:00 UTC"
+
